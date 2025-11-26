@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ché Bárbaro - Burger & Grill</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e52e18;
+            --primary-color-darker: #c4220f;
+            --dark-bg: #111111;
+            --dark-bg-secondary: #1a1a1a;
+            --text-color: #ffffff;
+            --text-light-gray: #cccccc;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Alfa Slab One', cursive;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .header.scrolled {
+            background-color: rgba(17, 17, 17, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+        }
+
+        .logo img {
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-menu ul li {
+            margin: 0 20px;
+        }
+
+        .nav-menu ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-menu ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: var(--text-color);
+            margin: 0 10px;
+            font-size: 20px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-color-darker));
+            color: var(--text-color);
+            margin-left: 20px;
+            box-shadow: 0 4px 15px rgba(229, 46, 24, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(229, 46, 24, 0.6);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background-image: url('https://www.estadao.com.br/resizer/Q_NDIcl7BwvzBWdlsKKW1q_y8O8=/arc-anglerfish-arc2-prod-estadao/public/5UFD5MPYHRACTHJ36QIW2TJW7I.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: var(--header-height) 20px 0;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+        }
+
+        /* About Section */
+        #o-che {
+            background-color: var(--dark-bg-secondary);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-light-gray);
+        }
+
+        /* Menu Section */
+        #cardapio {
+            text-align: center;
+        }
+
+        #cardapio h2 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        #cardapio .subtitle {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .menu-item {
+            background-color: var(--dark-bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 25px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .menu-item p {
+            color: var(--text-light-gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        #contato {
+            background-color: var(--dark-bg-secondary);
+            text-align: center;
+        }
+
+        #contato h2 {
+            font-size: 3.5rem;
+            margin-bottom: 60px;
+        }
+
+        .map-container {
+            width: 100%;
+            margin-bottom: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            filter: grayscale(1) invert(0.9) contrast(0.9);
+        }
+
+        .contact-info ul {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text-light-gray);
+        }
+        
+        .contact-info li a {
+            color: var(--text-light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-info li a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 15px;
+            width: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .footer .logo img {
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .footer .social-icons {
+            margin: 25px 0;
+        }
+        
+        .footer .social-icons a {
+            font-size: 28px;
+            margin: 0 15px;
+        }
+
+        .footer p {
+            color: var(--text-light-gray);
+            font-size: 14px;
+        }
+        
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: #151515;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+                box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+            }
+            .nav-menu.active {
+                right: 0;
+            }
+            .nav-menu ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-menu ul li {
+                margin: 25px 0;
+            }
+            .nav-menu ul li a {
+                font-size: 20px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2rem, 10vw, 3rem);
+            }
+            
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            h2 {
+                font-size: 3rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-right .social-icons {
+                display: none;
+            }
+            .btn-primary {
+                margin-left: 0;
+            }
+             .nav-menu {
+                width: 85%;
+            }
+            h2 {
+                font-size: 2.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/4479/4479138.png" alt="Restobar Bárbaro Logo">
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#hero">HOME</a></li>
+                    <li><a href="#o-che">A HAMBURGUERIA</a></li>
+                    <li><a href="#cardapio">CARDÁPIO</a></li>
+                    <li><a href="#contato">CONTATO</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/chebarbaroburger/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/chebarbaroburger" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <a href="https://www.goomer.app/che-barbaro-burger-e-grill/menu" target="_blank" class="btn btn-primary">Delivery</a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                 <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="container hero-content reveal">
+                <h1>O MELHOR HAMBÚRGUER ARTESANAL DA REGIÃO</h1>
+                <a href="https://www.goomer.app/che-barbaro-burger-e-grill/menu" target="_blank" class="btn btn-primary">PEÇA PELO DELIVERY</a>
+            </div>
+        </section>
+
+        <section id="o-che">
+            <div class="container reveal">
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/ab/de/79/fachada-burgo-artesanal.jpg?w=900&h=500&s=1" alt="Hambúrgueres e preparo">
+                    </div>
+                    <div class="about-text">
+                        <h2>A HAMBURGUERIA</h2>
+                        <p>A Ché Bárbaro é uma hamburgueria artesanal que traz um novo conceito em Burger & Grill para Itaquaquecetuba e região! Nossos lanches são feitos com os melhores ingredientes, com um toque especial do nosso churrasco e um sabor que você nunca provou! Venha nos conhecer ou peça pelo nosso delivery!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cardapio">
+            <div class="container reveal">
+                <h2>NOSSO CARDÁPIO</h2>
+                <p class="subtitle">ESCOLHA O SEU PREFERIDO</p>
+                <div class="menu-grid">
+                    <div class="menu-item reveal">
+                        <img src="https://academiacorpoesaude.com.br/wp-content/uploads/2024/11/FORMATO-DE-BLOG-8.png" alt="ASADO DE TIRA">
+                        <div class="menu-item-content">
+                            <h3>ASADO DE TIRA</h3>
+                            <p>Pão brioche, hambúrguer de costela 180gr, queijo prato, alface, tomate, cebola roxa e maionese da casa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCoUhMnPmRh4ILmy00z6avGA5amn6L_eCCRg&s" alt="CHIMICHURRI">
+                         <div class="menu-item-content">
+                            <h3>CHIMICHURRI</h3>
+                            <p>Pão brioche, hambúrguer de costela 180gr, queijo provolone e o delicioso molho chimichurri.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://assets.unileversolutions.com/recipes-v2/230453.jpg" alt="PAMPEANO">
+                         <div class="menu-item-content">
+                            <h3>PAMPEANO</h3>
+                            <p>Pão brioche, hambúrguer de costela 180gr, queijo prato, bacon, onion rings e maionese da casa.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item reveal">
+                        <img src="https://i.metroimg.com/2b3ou1ojoY6XeMBdBmauWnfwvxWDSPVhIS-3hRHHUlA/w:1200/q:85/f:webp/plain/2022/05/03124339/hamburguer-8.jpg" alt="MENDONZA">
+                         <div class="menu-item-content">
+                            <h3>MENDONZA</h3>
+                            <p>Pão brioche, hambúrguer de costela 180gr, queijo cheddar, bacon, cebola caramelizada e maionese da casa.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.goomer.app/che-barbaro-burger-e-grill/menu" target="_blank" class="btn btn-primary">VER CARDÁPIO COMPLETO</a>
+            </div>
+        </section>
+
+        <section id="contato">
+            <div class="container reveal">
+                <h2>ONDE ESTAMOS</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3659.508581898739!2d-46.43851068502381!3d-23.47775998472428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce620475949437%3A0x6b8036f0144c8855!2sCh%C3%A9%20B%C3%A1rbaro%20-%20Burger%20%26%20Grill!5e0!3m2!1spt-BR!2sbr!4v1636130472497!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="contact-info">
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Pres. Tancredo de Almeida Neves, 32 - Estação, Itaquaquecetuba - SP, 08570-090</li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="tel:+5511913454509" target="_blank">(11) 91345-4509</a></li>
+                        <li><i class="fas fa-clock"></i> Terça a Domingo: 18:00 às 23:30</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/4479/4479138.png" alt="Restobar Bárbaro Logo">
+            </a>
+             <div class="social-icons">
+                <a href="https://www.instagram.com/chebarbaroburger/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/chebarbaroburger" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p>© Ché Bárbaro Burger & Grill - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = navMenu.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(elem => {
+            revealObserver.observe(elem);
+        });
+
+    </script>
+</body>
+</html>
